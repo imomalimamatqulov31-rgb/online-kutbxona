@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'zbek Online Kutubxona</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>📚 O'zbek Kutubxona</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#bosh-sahifa">Bosh sahifa</a></li>
+                    <li><a href="#kitoblar">Kitoblar</a></li>
+                    <li><a href="#kategoriyalar">Kategoriyalar</a></li>
+                    <li><a href="#haqida">Haqida</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Kitob qidirish...">
+                    <button onclick="searchBooks()">🔍</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="bosh-sahifa" class="hero">
+            <div class="hero-content">
+                <h1>O'zbek adabiyotining boy dunyosi</h1>
+                <p>Eng yaxshi o'zbek kitoblari onlayn o'qish uchun</p>
+                <button class="cta-button" onclick="scrollToBooks()">Kitoblarni ko'rish</button>
+            </div>
+        </section>
+
+        <section id="kategoriyalar" class="categories">
+            <h2>Kategoriyalar</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('badiiy')">
+                    <h3>📖 Badiiy adabiyot</h3>
+                    <p>Romanlar, hikoyalar, she'rlar</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('tarix')">
+                    <h3>📚 Tarixiy kitoblar</h3>
+                    <p>O'zbekiston tarixi</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('darslik')">
+                    <h3>📓 Darsliklar</h3>
+                    <p>O'quv qo'llanmalar</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('bolalar')">
+                    <h3>🎭 Bolalar adabiyoti</h3>
+                    <p>Yoshlar uchun kitoblar</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="kitoblar" class="books-section">
+            <h2>Barcha kitoblar</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="showAllBooks()">Barchasi</button>
+                <button class="filter-btn" onclick="filterByCategory('badiiy')">Badiiy</button>
+                <button class="filter-btn" onclick="filterByCategory('tarix')">Tarixiy</button>
+                <button class="filter-btn" onclick="filterByCategory('darslik')">Darsliklar</button>
+                <button class="filter-btn" onclick="filterByCategory('bolalar')">Bolalar</button>
+            </div>
+            <div class="books-grid" id="booksGrid">
+                <!-- Kitoblar JavaScript orqali qo'shiladi -->
+            </div>
+        </section>
+
+        <section id="haqida" class="about">
+            <div class="about-content">
+                <h2>Kutubxona haqida</h2>
+                <p>Bu platforma o'zbek xalqining boy adabiy merosini saqlash va keng ommaga yetkazish maqsadida yaratilgan. Bu yerda siz eng mashhur o'zbek yozuvchilarining asarlarini topishingiz mumkin.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Kitoblar</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Mualliflar</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>O'quvchilar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 O'zbek Online Kutubxona. Barcha huquqlar himoyalangan.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Kitob o'qish modali -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalBookTitle"></h2>
+                <span class="close" onclick="closeBookModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="book-info-modal">
+                    <p id="modalBookAuthor"></p>
+                    <span id="modalBookCategory"></span>
+                </div>
+                <div class="book-content" id="bookContent"></div>
+                <div class="reading-controls">
+                    <button onclick="changeFontSize(-1)" class="font-btn">A-</button>
+                    <button onclick="changeFontSize(1)" class="font-btn">A+</button>
+                    <button onclick="toggleNightMode()" class="font-btn">🌙</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
